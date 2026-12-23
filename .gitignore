@@ -1,0 +1,5 @@
+﻿# Locally exported PDFs and browser preview artifacts
+*.pdf
+/.cv-*/
+/.cv-*.png
+/.cv-*.txt

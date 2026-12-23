@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - María Herrero Tudela</title>
+<style>
+        :root {
+            --accent: #dcb02c; /* Amarillo mostaza */
+            --dark: #4d4d4d;   /* Gris oscuro */
+            --white: #ffffff;
+            --text-gray: #666;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #eee;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* --- CONFIGURACIÓN DE PÁGINA A4 --- */
+        .page {
+            width: 210mm;
+            height: 297mm; /* Alto fijo estricto */
+            background: white;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- COLUMNA IZQUIERDA (SIDEBAR) --- */
+        .sidebar {
+            width: 35%;
+            background-color: var(--dark);
+            color: white;
+            padding: 35px 20px 35px 30px;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h1 { font-size: 2.2rem; text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; }
+        .sidebar h1 span { color: var(--accent); font-weight: bold; }
+        .sidebar .sub { font-size: 0.8rem; letter-spacing: 1px; color: #ccc; margin: 8px 0 0 0; text-transform: uppercase; line-height: 1.3;}
+
+        .sidebar h2 { font-size: 1.05rem; text-transform: uppercase; color: var(--accent); margin: 30px 0 10px 0; letter-spacing: 1.5px; }
+        .sidebar p { font-size: 0.8rem; text-align: justify; line-height: 1.35; color: #eee; }
+
+        /* Barras de progreso */
+        .skill-item { margin-bottom: 10px; }
+        .skill-name { display: block; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px;}
+        .bar-bg { width: 100%; height: 5px; background: rgba(255,255,255,0.2); border-radius: 3px; }
+        .bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+        /* Listas laterales */
+        .list-sidebar { list-style: none; font-size: 0.75rem; color: #eee; }
+        .list-sidebar li { margin-bottom: 5px; padding-left: 10px; border-left: 2px solid var(--accent); line-height: 1.2;}
+
+        /* Certificaciones en Sidebar */
+        .cert-sidebar { list-style: none; padding: 0; margin-top: 5px; }
+        .cert-sidebar li { margin-bottom: 10px; border-left: 2px solid var(--accent); padding-left: 10px; }
+        .cert-sidebar .cert-title { font-size: 0.75rem; font-weight: bold; color: white; display: block; margin-bottom: 1px; line-height: 1.1;}
+        .cert-sidebar .cert-meta { font-size: 0.65rem; color: #bbb; display: block; margin-bottom: 1px;}
+        .cert-sidebar .cert-link { font-size: 0.65rem; color: var(--accent); text-decoration: none; word-break: break-all;}
+        .cert-sidebar .cert-link:hover { text-decoration: underline; }
+
+        /* --- COLUMNA DERECHA (CONTENIDO) --- */
+        .content {
+            width: 65%;
+            padding: 35px 35px 35px 45px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Círculo amarillo superior derecho */
+        .yellow-decor {
+            position: absolute;
+            top: -120px; right: -100px;
+            width: 350px; height: 350px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Contenedor superior (Foto + Contacto) */
+        .top-header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 5;
+            margin-bottom: -5px;
+            flex-shrink: 0;
+        }
+
+		/* Marco de la foto con el doble anillo de la imagen */
+        .photo-center {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--accent); /* Anillo exterior amarillo */
+            box-shadow: inset 0 0 0 4px white; /* Anillo interior blanco */
+            overflow: hidden;
+            background: #eee;
+            flex-shrink: 0;
+            margin-left: 10px;
+            position: relative;
+			top: -25px;
+            z-index: 1;
+            padding: 4px; /* Espacio para que se vea el anillo blanco */
+        }
+        .photo-center img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+/* Contenedor del contacto integrado dentro del área del círculo */
+        .contact-container {
+            position: absolute;
+            right: -15px; /* Lo pegamos más al extremo derecho */
+            top: -10px;    /* Lo subimos hacia el centro del círculo */
+            text-align: right;
+            z-index: 10;
+            width: 240px;
+        }
+
+        /* Lista de contacto ultra compacta */
+        .contact-list {
+            list-style: none;
+            font-size: 0.72rem; /* Reducido ligeramente de 0.8rem para ajustarse al círculo */
+            color: #333;
+        }
+        .contact-list li {
+            margin-bottom: 5px; /* Espaciado vertical mínimo */
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+        /* Círculos de iconos más pequeños e integrados */
+        .contact-list .icon-circle {
+            width: 18px;  /* Reducido para que no sature visualmente el espacio */
+            height: 18px;
+            background-color: transparent; /* Quitamos el fondo amarillo redundante sobre el círculo */
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-list i {
+            color: #333;
+            font-size: 0.75rem;
+            width: auto;
+            text-align: center;
+        }
+        .contact-list a { color: inherit; text-decoration: none;}
+        /* Elementos Generales */
+        .section-header {
+            font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 15px; border-bottom: 2px solid var(--accent);
+            display: inline-block; padding-bottom: 3px; margin-top: 10px;
+        }
+
+        .item { margin-bottom: 10px; position: relative; }
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 2px; }
+        .item-title { font-size: 0.9rem; font-weight: bold; color: var(--accent); text-transform: uppercase; line-height: 1.1;}
+        .item-date { font-size: 0.75rem; font-weight: bold; color: #333; white-space: nowrap; }
+        .item-sub { font-size: 0.8rem; font-style: italic; color: #555; margin-bottom: 3px; font-weight: bold;}
+        .item-desc { font-size: 0.75rem; color: var(--text-gray); text-align: justify; line-height: 1.3; }
+
+        /* --- Etiqueta de EDUCATION --- */
+        .section-label-wrapper {
+            position: relative;
+            margin-left: -20px;
+            margin-bottom: 15px;
+            margin-top: -5px;
+            display: flex;
+            align-items: center;
+        }
+        .section-label {
+            background: var(--accent);
+            padding: 10px 25px;
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            box-shadow: 3px 3px 15px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        /* --- LÍNEA DE TIEMPO (Experiencia) --- */
+        .timeline {
+            border-left: 2px solid var(--accent);
+            margin-left: 5px;
+            padding-left: 30px;
+            margin-top: 10px;
+        }
+        .timeline .item { margin-bottom: 15px; }
+        .timeline-marker {
+            position: absolute;
+            left: -60px; /* Ajustado para el nuevo diámetro */
+            top: -2px;
+            width: 56px; /* Círculo más grande */
+            height: 56px; /* Círculo más grande */
+            background: var(--accent);
+            border-radius: 50%;
+            color: white;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 0.55rem; font-weight: bold; text-align: center; line-height: 1.1;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            z-index: 5;
+        }
+
+		/* --- FIX ULTRA-NITIDEZ PARA MÓVILES (Filtros contra bordes borrosos) --- */
+		* {
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+			text-shadow: none !important;
+			text-rendering: optimizeLegibility;
+		}
+
+		/* Evita que el navegador del móvil invente sombras en elementos con bordes redondeados */
+		.section-label, .timeline-marker, .icon-circle {
+			-webkit-backface-visibility: hidden;
+			backface-visibility: hidden;
+			transform: translate3d(0,0,0);
+			box-shadow: none !important;
+			text-shadow: none !important;
+		}
+
+        /* --- PUBLICACIONES BIBLIOGRAFÍA --- */
+        .pub-cat { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; font-weight: bold; margin: 10px 0 6px 0; border-left: 3px solid var(--accent); padding-left: 8px;}
+        .pub-item {
+            font-size: 0.72rem;
+            color: #444;
+            text-align: justify;
+            line-height: 1.3;
+            margin-bottom: 6px;
+            padding-left: 10px;
+            text-indent: -10px; /* Sangría francesa */
+        }
+        .pub-item strong { color: #111; font-weight: 800; }
+        .pub-item a { color: var(--accent); text-decoration: none; font-weight: bold; margin-left: 3px;}
+        .pub-item a:hover { text-decoration: underline; }
+
+        /* Impresión perfecta */
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            body { background: white; padding: 0; gap: 0;}
+            .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;}
+            .sidebar, .yellow-decor, .section-label, .timeline-marker, .bar-fill { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;}
+        }
+
+        @media print { .content .item { break-inside: avoid; page-break-inside: avoid; } .pub-item { break-inside: avoid; page-break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PÁGINA 1 ================= -->
+    <div class="page">
+
+        <aside class="sidebar">
+            <h1 style="margin-top: 0;font-size: 2.48rem;">MARÍA<br><span>HERRERO</span></h1>
+			<p class="sub" style="font-size: 1.18rem;">Telecommunications Engineer</p>
+            <h2 style="margin-top: 40px;">PROFESSIONAL PROFILE</h2>
+            <p style="margin-top: 0;font-size: 0.88rem;">Telecommunications engineer with <b>+5 years</b> of professional experience and a research background in artificial intelligence. Experienced across the machine learning lifecycle, from training Deep Learning architectures (PyTorch/TensorFlow) and optimizing GPU inference to building full-stack applications (React/Node.js) and MLOps workflows. My background combines publicly funded research and private-sector consulting.</p>
+
+            <h2>TECHNICAL SKILLS</h2>
+            <div class="skill-item"><span class="skill-name">Deep Learning (Python, Keras, TensorFlow, PyTorch) </span><div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div></div>
+            <div class="skill-item"><span class="skill-name">NVIDIA platforms (CUDA, TensorRT)</span><div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div></div>
+            <div class="skill-item"><span class="skill-name">Full-stack / MLOps (React, Node.js, MLflow, Docker)</span><div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div></div>
+            <div class="skill-item"><span class="skill-name">Adobe Illustrator / AutoCAD</span><div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div></div>
+
+            <h2>LANGUAGES</h2>
+            <div class="skill-item"><span class="skill-name">Spanish (Native)</span><div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></div>
+            <div class="skill-item"><span class="skill-name">English (B2 CEFR / EOI)</span><div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div></div>
+            <div class="skill-item"><span class="skill-name">French (B1 CEFR / EOI)</span><div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div></div>
+
+            <h2>STRENGTHS</h2>
+            <ul class="list-sidebar">
+                <li>Multidisciplinary teamwork</li>
+                <li>Creative and analytical thinking</li>
+                <li>Proactive problem-solving</li>
+                <li>Organization and R&D</li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="yellow-decor"></div>
+
+            <div class="top-header-section">
+                <div class="photo-center">
+                    <img src="assets/profile.jpg" style="width:100%; height:100%; object-fit:cover;" alt="María Herrero">
+                </div>
+
+				<div class="contact-container">
+                    <h2 class="section-header" style="margin-top: 0; margin-bottom: 15px;">CONTACT</h2>
+                    <ul class="contact-list">
+                        <li>mariaherrero.t@gmail.com</li>
+                        <li><a href="https://linkedin.com/in/maria-herrero-tudela" target="_blank" rel="noopener noreferrer">Linkedin</a></li>
+                        <li><a href="https://scholar.google.com/citations?user=zFJT5W4AAAAJ&hl=es" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+                        <li><a href="https://carnedigital.coit.es/carnet-colegial/M8125dYgLEs1DiPd9InpEQ%3d%3d" target="_blank" rel="noopener noreferrer">COIT licensed engineer C20501</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-label-wrapper">
+                <div class="section-label">EDUCATION</div>
+            </div>
+
+            <div>
+                <div class="item" style="margin-bottom: 8px;">
+                    <div class="item-header">
+                        <span class="item-title">PhD in Information Technologies</span>
+                        <span class="item-date">PRESENT</span>
+                    </div>
+                    <div class="item-sub">University of Valladolid</div>
+                    <p class="item-desc">Thesis: Explainable Deep Learning in Medical Imaging: Applications in Ophthalmology and Pediatric Sleep Apnea</p>
+                </div>
+                <div class="item" style="margin-bottom: 8px;">
+                    <div class="item-header">
+                        <span class="item-title">MSc in Telecommunications Engineering</span>
+                        <span class="item-date">2020 — 2021</span>
+                    </div>
+                    <div class="item-sub">University of Valladolid</div>
+                    <p class="item-desc">Master's thesis: Automatic pathology detection in fundus images using Deep Learning. <a href="https://uvadoc.uva.es/handle/10324/50053" target="_blank" rel="noreferrer" style="color:var(--accent);font-weight:bold;text-decoration:none;">View UVaDoc record &#8599;</a></p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-title">BSc in Telecommunications Technologies Engineering</span>
+                        <span class="item-date">2016 — 2020</span>
+                    </div>
+                    <div class="item-sub">University of Valladolid</div>
+                    <p class="item-desc">Bachelor's thesis: Deep Learning-based retinal image processing to support diabetic retinopathy diagnosis. <a href="https://uvadoc.uva.es/handle/10324/43267" target="_blank" rel="noreferrer" style="color:var(--accent);font-weight:bold;text-decoration:none;">View UVaDoc record &#8599;</a></p>
+                </div>
+            </div>
+
+            <h2 class="section-header">PROFESSIONAL EXPERIENCE</h2>
+
+            <div class="timeline">
+                <div class="item">
+                    <div class="timeline-marker">MAY 2023<br>PRESENT</div>
+                    <div class="item-header"><span class="item-title">Researcher</span></div>
+                    <div class="item-sub">Biomedical Engineering Group (University of Valladolid)</div>
+                    <p class="item-desc">Developing <b>explainable AI</b> models for medical applications. Training and optimizing deep neural networks (PyTorch, TensorFlow) on GPU clusters for image and signal processing.</p>
+                </div>
+                <div class="item">
+                    <div class="timeline-marker">AUG 2024<br>MAY 2026</div>
+                    <div class="item-header"><span class="item-title">Machine and Deep Learning Specialist</span></div>
+                    <div class="item-sub">Factum</div>
+                    <p class="item-desc">Building full-stack cybersecurity platforms integrating <b>predictive models</b> and <b>natural language processing</b> for corporate risk assessment. Optimizing and integrating models for efficient deployment through MLOps.</p>
+                </div>
+                <div class="item">
+                    <div class="timeline-marker">DEC 2021<br>MAY 2023</div>
+                    <div class="item-header"><span class="item-title">Consultant Analyst</span></div>
+                    <div class="item-sub">Inetum</div>
+                    <p class="item-desc">Analyzing vulnerabilities and <b>building full-stack</b> technical solutions for risk and CVE management in cybersecurity.</p>
+                </div>
+            </div>
+
+
+
+
+
+
+<h2 class="section-header" style="margin-top: 15px;">PRIVATE-SECTOR R&D PROJECTS</h2>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Proyecto Privado 1 -->
+                <div class="item" style="margin-bottom: 5px;">
+                    <div class="item-header" style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #eee; padding-bottom: 2px;">
+                        <span class="item-title" style="font-size: 0.85rem; font-weight: bold; color: #111;">CIBERCOMPLIANCEMS (CPP2_R04)</span>
+                        <span style="font-size: 0.7rem; color: #666; font-weight: bold; white-space: nowrap;">Factum | INCIBE | 2024–2026 | 1.084.084,84 &#8364;</span>
+                    </div>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 4px 0 2px 0; text-align: justify; color: #444;">Innovative systems for cybersecurity assessment, regulatory compliance and certification.</p>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 0; text-align: justify; color: #444;"><span style="color: var(--accent); font-weight: bold;">Role:</span> Developing NLP solutions for legal document analysis.</p>
+                </div>
+
+                <!-- Proyecto Privado 2 -->
+                <div class="item" style="margin-bottom: 0;">
+                    <div class="item-header" style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #eee; padding-bottom: 2px;">
+                        <span class="item-title" style="font-size: 0.85rem; font-weight: bold; color: #111;">LEARNER (CPP2_R11)</span>
+                        <span style="font-size: 0.7rem; color: #666; font-weight: bold; white-space: nowrap;">Factum | INCIBE | 2024–2026 | 937.037,28 &#8364;</span>
+                    </div>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 4px 0 2px 0; text-align: justify; color: #444;">Automated cyber-diagnosis platform for SMEs and freelancers, providing monitoring and tailored recommendations.</p>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 0; text-align: justify; color: #444;"><span style="color: var(--accent); font-weight: bold;">Role:</span> Implementing predictive solutions for digital risk assessment.</p>
+                </div>
+
+</div>
+</main>
+    </div>
+
+    <!-- ================= PÁGINA 2 ================= -->
+    <div class="page">
+        <aside class="sidebar">
+            <h2 style="margin-top:0;">CERTIFICATIONS</h2>
+            <ul class="cert-sidebar">
+                <li>
+                    <span class="cert-title">IBM AI Engineering</span>
+                    <span class="cert-meta">IBM | 2024 | ID: SYJFU5GLF597</span>
+                    <a href="https://www.coursera.org/verify/professional-cert/SYJFU5GLF597" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/SYJFU5GLF597</a>
+                </li>
+                <li>
+                    <span class="cert-title">Google Data Analytics Specialization</span>
+                    <span class="cert-meta">Google | 2024 | ID: 6LXFDKETWBPB</span>
+                    <a href="https://www.coursera.org/verify/specialization/6LXFDKETWBPB" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/6LXFDKETWBPB</a>
+                </li>
+                <li>
+                    <span class="cert-title">AI Capstone Project w/ DL</span>
+                    <span class="cert-meta">IBM | 2024 | ID: 3MQ4Q8K4P3FX</span>
+                    <a href="https://www.coursera.org/verify/3MQ4Q8K4P3FX" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/3MQ4Q8K4P3FX</a>
+                </li>
+                <li>
+                    <span class="cert-title">Intro to CV & Image Proc.</span>
+                    <span class="cert-meta">IBM | 2024 | ID: LL2LHA5KZR2Z</span>
+                    <a href="https://www.coursera.org/verify/LL2LHA5KZR2Z" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/LL2LHA5KZR2Z</a>
+                </li>
+                <li>
+                    <span class="cert-title">DL Networks with PyTorch</span>
+                    <span class="cert-meta">IBM | 2024 | ID: MGZBQS5PSV6A</span>
+                    <a href="https://www.coursera.org/verify/MGZBQS5PSV6A" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/MGZBQS5PSV6A</a>
+                </li>
+                <li>
+                    <span class="cert-title">Building DL Models with TF</span>
+                    <span class="cert-meta">IBM | 2024 | ID: CX5X3Y97LU5K</span>
+                    <a href="https://www.coursera.org/verify/CX5X3Y97LU5K" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/CX5X3Y97LU5K</a>
+                </li>
+                <li>
+                    <span class="cert-title">DL & Neural Nets w/ Keras</span>
+                    <span class="cert-meta">IBM | 2024 | ID: 5SVNQSLGPCG4</span>
+                    <a href="https://www.coursera.org/verify/5SVNQSLGPCG4" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/5SVNQSLGPCG4</a>
+                </li>
+                <li>
+                    <span class="cert-title">IBM Cybersecurity Analyst</span>
+                    <span class="cert-meta">Coursera | 2022 | ID: TN9WUKHSVK4M</span>
+                    <a href="https://www.coursera.org/verify/professional-cert/TN9WUKHSVK4M" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/TN9WUKHSVK4M</a>
+                </li>
+                <li>
+                    <span class="cert-title">Deep Learning Specialization</span>
+                    <span class="cert-meta">Coursera | 2020 | ID: G3U6MX5W8X63</span>
+                    <a href="https://www.coursera.org/verify/specialization/G3U6MX5W8X63" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/G3U6MX5W8X63</a>
+                </li>
+                <li>
+                    <span class="cert-title">Machine Learning w/ Python</span>
+                    <span class="cert-meta">IBM | 2021 | ID: W6LKCZS66NFP</span>
+                    <a href="https://www.coursera.org/verify/W6LKCZS66NFP" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/W6LKCZS66NFP</a>
+                </li>
+                <li>
+                    <span class="cert-title">Machine Learning</span>
+                    <span class="cert-meta">Coursera | 2020 | ID: EQ7TQ7D3RCTC</span>
+                    <a href="https://www.coursera.org/verify/EQ7TQ7D3RCTC" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/EQ7TQ7D3RCTC</a>
+                </li>
+                <li>
+                    <span class="cert-title">Convolutional Neural Nets</span>
+                    <span class="cert-meta">Coursera | 2020 | ID: VSNY6ZVLT37G</span>
+                    <a href="https://www.coursera.org/verify/VSNY6ZVLT37G" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/VSNY6ZVLT37G</a>
+                </li>
+                <li>
+                    <span class="cert-title">HTML, CSS, JS Web Devs</span>
+                    <span class="cert-meta">Coursera | 2020 | ID: TUE4E9J985CK</span>
+                    <a href="https://www.coursera.org/verify/TUE4E9J985CK" class="cert-link" target="_blank" rel="noopener noreferrer">🔗 coursera.org/verify/TUE4E9J985CK</a>
+                </li>
+            </ul>
+
+			<h2>AREAS OF INTEREST</h2>
+            <ul class="list-sidebar" style="list-style: none; padding-left: 0; margin-top: 10px; font-size: 0.78rem">
+                <li style="margin-bottom: 6px; display: flex; align-items: flex-start; gap: 6px;">
+                    <span>Deep Learning and its applications</span>
+                </li>
+                <li style="margin-bottom: 6px; display: flex; align-items: flex-start; gap: 6px;">
+                    <span>Explainable AI and model interpretation</span>
+                </li>
+                <li style="margin-bottom: 6px; display: flex; align-items: flex-start; gap: 6px;">
+                    <span>Natural language processing (NLP) and LLMs</span>
+                </li>
+                <li style="margin-bottom: 6px; display: flex; align-items: flex-start; gap: 6px;">
+                    <span>Generative models and diffusion architectures</span>
+                </li>
+                <li style="margin-bottom: 0; display: flex; align-items: flex-start; gap: 6px;">
+                    <span>Design, rapid prototyping and 3D printing</span>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+
+        <div class="item" style="margin-bottom: 0;">
+                    <div class="item-header" style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #eee; padding-bottom: 2px;"><span class="item-title" style="font-size: 0.85rem; font-weight: bold; color: #111;">SAMPLE (CPP2_R22)</span><span style="font-size: 0.7rem; color: #666; font-weight: bold; white-space: nowrap;">Factum | INCIBE | 2024–2026</span></div>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 4px 0 2px 0; text-align: justify; color: #444;">SOC/MDR platform for the healthcare sector, combining incident detection and response, IoMT monitoring and threat intelligence.</p>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 0; text-align: justify; color: #444;"><span style="color: var(--accent); font-weight: bold;">Role:</span> Applied AI and software development for healthcare cybersecurity services.</p>
+                </div>
+
+            <h2 class="section-header" style="margin-top: 0;">PUBLICLY FUNDED R&D PROJECTS</h2>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px;">
+                <!-- 1º El más antiguo: DEEPSCREENAMD -->
+                <div class="item" style="margin-bottom: 3px;">
+                    <div class="item-header" style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #eee; padding-bottom: 2px;">
+                        <span class="item-title" style="font-size: 0.85rem; font-weight: bold; color: #111;">DEEPSCREENAMD (TED2021)</span>
+                        <span style="font-size: 0.7rem; color: #666; font-weight: bold; white-space: nowrap;">2022-25 | 238.510€ | UE, MICINN, AEI</span>
+                    </div>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 4px 0 2px 0; text-align: justify; color: #444;">Artificial intelligence for age-related macular degeneration screening.</p>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 0; text-align: justify; color: #444;"><span style="color: var(--accent); font-weight: bold;">Role:</span> Developing explainable AI models for automated diagnosis from fundus images.</p>
+                </div>
+
+                <!-- 2º El intermedio: PHENOXLEEP -->
+                <div class="item" style="margin-bottom: 3px;">
+                    <div class="item-header" style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #eee; padding-bottom: 2px;">
+                        <span class="item-title" style="font-size: 0.85rem; font-weight: bold; color: #111;">PHENOXLEEP (PID2023-1488950B-100)</span>
+                        <span style="font-size: 0.7rem; color: #666; font-weight: bold; white-space: nowrap;">2024-27 | 202.500€ | UE, AEI</span>
+                    </div>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 4px 0 2px 0; text-align: justify; color: #444;">Defining sleep apnea phenotypes with multitask Deep Learning and explainable AI.</p>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 0; text-align: justify; color: #444;"><span style="color: var(--accent); font-weight: bold;">Role:</span> Designing multitask models and interpreting predictions from biomedical data for sleep apnea diagnosis.</p>
+                </div>
+
+                <!-- 3º El más nuevo: STARGSPAIN -->
+                <div class="item" style="margin-bottom: 0;">
+                    <div class="item-header" style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #eee; padding-bottom: 2px;">
+                        <span class="item-title" style="font-size: 0.85rem; font-weight: bold; color: #111;">STARGSPAIN (PMPER24/00022)</span>
+                        <span style="font-size: 0.7rem; color: #666; font-weight: bold; white-space: nowrap;">2025-26 | 140.249€ | UE (NextGen), ISCIII</span>
+                    </div>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 4px 0 2px 0; text-align: justify; color: #444;">Precision medicine and advanced diagnosis for Stargardt disease in Spain using artificial intelligence.</p>
+                    <p class="item-desc" style="font-size: 0.7rem; margin: 0; text-align: justify; color: #444;"><span style="color: var(--accent); font-weight: bold;">Role:</span> Developing and validating explainable AI models for automated diagnosis using genetic data and fundus images.</p>
+                </div>
+            </div>
+<h2 class="section-header">SCIENTIFIC PUBLICATIONS</h2>
+
+            <div class="pub-cat">Indexed Journal Articles</div>
+
+            <div class="pub-item">
+                [2026] <strong>María Herrero-Tudela</strong>, et al. <i>CALIBER: Conditional Adversarial Learning for Intelligent Retinal Vessel Segmentation and Quantitative Biomarker Extraction</i>, AI, Nov 2026 (accepted). <a href="https://doi.org/10.3390/ai7110482" target="_blank" rel="noopener noreferrer">DOI: 10.3390/ai7110482</a>
+            </div>
+
+            <div class="pub-item">
+                [2026] <strong>María Herrero-Tudela</strong>, et al. <i>DDFU-Net: A Deep Decoder-Focused U-Net Model for Retinal Lesion Segmentation</i>, Annals of Biomedical Engineering, Mar 2026. <a href="https://doi.org/10.1007/s10439-026-04032-w" target="_blank" rel="noopener noreferrer">DOI: 10.1007/s10439-026-04032-w</a>
+            </div>
+
+            <div class="pub-item">
+                [2025] Roberto Romero-Oraá, <strong>María Herrero-Tudela</strong>, et al. <i>An Ensemble Model for Fundus Images to Aid in Age-Related Macular Degeneration Grading</i>, Diagnostics, vol. 15 (20), pp. 2644, Oct 2025. <a href="https://doi.org/10.3390/diagnostics15202644" target="_blank" rel="noopener noreferrer">DOI: 10.3390/diagnostics15202644</a>
+            </div>
+
+            <div class="pub-item">
+                [2025] Víctor Gutiérrez-de Pablo, <strong>María Herrero-Tudela</strong>, et al. <i>Integrative and interpretable framework to unveil the neurophysiological fingerprint of Alzheimer’s disease and mild cognitive impairment: A machine learning-SHAP approach</i>, Biocybernetics and Biomedical Engineering, vol. 45 (3), pp. 438-450, Jul 2025. <a href="https://doi.org/10.1016/j.bbe.2025.05.011" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.bbe.2025.05.011</a>
+            </div>
+
+            <div class="pub-item">
+                [2025] <strong>María Herrero-Tudela</strong>, et al. <i>An explainable deep-learning model reveals clinical clues in diabetic retinopathy through SHAP</i>, Biomedical Signal Processing and Control, vol. 102, Apr 2025. <a href="https://doi.org/10.1016/j.bspc.2024.107328" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.bspc.2024.107328</a>
+            </div>
+
+            <div class="pub-item">
+                [2024] Roberto Romero-Oraá, <strong>María Herrero-Tudela</strong>, et al. <i>Attention-based Deep Learning Framework for Automatic Fundus Image Processing to Aid in Diabetic Retinopathy Grading</i>, Computer Methods and Programs in Biomedicine, vol. 249, Apr 2024. <a href="https://doi.org/10.1016/j.cmpb.2024.108160" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.cmpb.2024.108160</a>
+            </div>
+            <div class="pub-cat" style="margin-top: 12px;">Selected conference contributions</div>
+            <div class="pub-item">[2025] <strong>María Herrero-Tudela</strong>, et al. <i>Explainable Artificial Intelligence for Early Detection and Diagnosis of Age-Related Macular Degeneration</i>, 47th IEEE Engineering in Medicine and Biology Society Annual Conference (EMBC 2025), Copenhagen, Denmark. <a href="https://doi.org/10.1109/EMBC58623.2025.11254905" target="_blank" rel="noopener noreferrer">DOI: 10.1109/EMBC58623.2025.11254905</a></div>
+            <div class="pub-item">[2024] <strong>María Herrero-Tudela</strong>, et al. <i>An Explainable Deep-Learning Model to Aid in the Diagnosis of Age-Related Macular Degeneration</i>, 9th European Medical and Biological Engineering Conference (EMBEC), pp. 85&#8211;94, Portoroz, Slovenia. <a href="https://doi.org/10.1007/978-3-031-61625-9_10" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-3-031-61625-9_10</a></div>
+            <div class="pub-item"><strong>Bachelor's thesis supervision:</strong> Explainable Deep Learning for the Diagnosis of Sleep Apnea in Children. <a href="https://uvadoc.uva.es/entities/publication/400cd08d-ce6c-40c9-9f2c-928df2480dd9" target="_blank" rel="noreferrer">UVaDoc</a></div>
+
+
+            <h2 class="section-header" style="margin-top: 0;">
+        </main>
+    </div>
+
+</body>
+</html>
